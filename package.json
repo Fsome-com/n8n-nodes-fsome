@@ -1,0 +1,37 @@
+{
+	"name": "n8n-nodes-fsome",
+	"version": "1.0.0",
+	"description": "n8n nodes for FSOME: find and enrich B2B contacts and companies, and start workflows from funding, acquisition and leadership signals.",
+	"license": "MIT",
+	"homepage": "https://fsome.com",
+	"keywords": ["n8n-community-node-package", "n8n", "fsome", "b2b", "contacts", "enrichment", "funding", "sales"],
+	"author": { "name": "FSOME Team", "email": "support@fsome.com" },
+	"repository": { "type": "git", "url": "git+https://github.com/Fsome-com/n8n-nodes-fsome.git" },
+	"bugs": { "url": "https://github.com/Fsome-com/n8n-nodes-fsome/issues" },
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test \"test/*.test.js\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": ["dist"],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": ["dist/credentials/FsomeApi.credentials.js"],
+		"nodes": ["dist/nodes/Fsome/Fsome.node.js", "dist/nodes/FsomeTrigger/FsomeTrigger.node.js"]
+	},
+	"devDependencies": {
+		"ajv": "^8.17.1",
+		"@n8n/node-cli": "^1.7.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": { "n8n-workflow": "*" }
+}
